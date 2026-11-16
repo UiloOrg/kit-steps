@@ -1,0 +1,12 @@
+{
+  "meta.title": "Steps",
+  "meta.description": "Show progress and status across a multi-step flow.",
+  "props.active": "Active step index, starting at 0.",
+  "props.direction": "Layout direction.",
+  "props.status": "Status of the active step.",
+  "props.clickable": "Allow step selection; only emits an event.",
+  "props.labelPlacement": "Label placement around the icon.",
+  "slots.default": "Step items.",
+  "examples.BasicDemo": "Horizontal and vertical flows",
+  "examples.StatesDemo": "Status matrix and selection"
+}
