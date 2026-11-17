@@ -41,7 +41,6 @@ const onClick = (): void => {
   ctx?.select(index.value);
   emit('select');
 };
-
 </script>
 
 <template>

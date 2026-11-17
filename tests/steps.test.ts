@@ -39,7 +39,9 @@ describe('USteps', () => {
   it('单步 status 优先于自动计算', async () => {
     const wrapper = mount(USteps, {
       props: { active: 0 },
-      slots: { default: () => [h(UStep, { title: 'A', status: 'finish' }), h(UStep, { title: 'B' })] },
+      slots: {
+        default: () => [h(UStep, { title: 'A', status: 'finish' }), h(UStep, { title: 'B' })],
+      },
     });
     await nextTick();
     expect(wrapper.findAll('.u-step')[0]?.classes()).toContain('is-finish');
@@ -49,10 +51,7 @@ describe('USteps', () => {
     const wrapper = mount(USteps, {
       props: { clickable: true },
       slots: {
-        default: () => [
-          h(UStep, { title: 'A' }),
-          h(UStep, { title: 'B', disabled: true }),
-        ],
+        default: () => [h(UStep, { title: 'A' }), h(UStep, { title: 'B', disabled: true })],
       },
     });
     await nextTick();
@@ -82,7 +81,8 @@ describe('USteps', () => {
   it('支持自定义图标插槽', async () => {
     const wrapper = mount(USteps, {
       slots: {
-        default: () => h(UStep, { title: 'A' }, { icon: () => h('span', { class: 'custom-icon' }, '★') }),
+        default: () =>
+          h(UStep, { title: 'A' }, { icon: () => h('span', { class: 'custom-icon' }, '★') }),
       },
     });
     await nextTick();
