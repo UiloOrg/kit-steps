@@ -67,6 +67,21 @@ describe('USteps', () => {
     expect(wrapper.emitted('select')).toBeUndefined();
   });
 
+  it('横向默认将标签居中在图标下方，纵向默认放在右侧', async () => {
+    const horizontal = mount(USteps, { slots: { default: () => steps() } });
+    await nextTick();
+    expect(horizontal.classes()).toContain('u-steps--label-vertical');
+    expect(horizontal.findAll('.u-step')[0]?.classes()).toContain('u-step--label-vertical');
+
+    const vertical = mount(USteps, {
+      props: { direction: 'vertical' },
+      slots: { default: () => steps() },
+    });
+    await nextTick();
+    expect(vertical.classes()).toContain('u-steps--label-horizontal');
+    expect(vertical.findAll('.u-step')[0]?.classes()).toContain('u-step--label-horizontal');
+  });
+
   it('纵向排列与标签位置映射为类名', async () => {
     const wrapper = mount(USteps, {
       props: { direction: 'vertical', labelPlacement: 'vertical' },

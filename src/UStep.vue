@@ -177,7 +177,12 @@ const onClick = (): void => {
 .u-step--label-vertical .u-step__trigger {
   flex-direction: column;
   align-items: center;
+  width: 100%;
   text-align: center;
+}
+
+.u-step--label-vertical .u-step__body {
+  align-items: center;
 }
 
 .u-step--horizontal::after {
@@ -188,6 +193,11 @@ const onClick = (): void => {
   height: calc(var(--uilo-space-1) / 2);
   background: var(--uilo-color-border-default);
   content: '';
+}
+
+.u-step--horizontal.u-step--label-vertical::after {
+  right: calc(-50% + var(--uilo-space-3));
+  left: calc(50% + var(--uilo-space-3));
 }
 
 .u-step--horizontal.is-finish::after {

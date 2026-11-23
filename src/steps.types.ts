@@ -34,9 +34,8 @@ export interface StepsProps {
    */
   clickable?: boolean;
   /**
-   * 标题与描述的排布方式。
-   * @default 'horizontal'
-   * @en Label placement around the icon.
+   * 标题与描述的排布方式；横向步骤默认在图标下方，纵向步骤默认在图标右侧。
+   * @en Label placement around the icon; horizontal steps default below the icon, vertical steps default to the right.
    */
   labelPlacement?: StepLabelPlacement;
 }

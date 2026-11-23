@@ -10,17 +10,20 @@ const props = withDefaults(defineProps<StepsProps>(), {
   direction: 'horizontal',
   status: 'process',
   clickable: false,
-  labelPlacement: 'horizontal',
 });
 const emit = defineEmits<StepsEmits>();
 defineSlots<StepsSlots>();
+
+const labelPlacement = computed(
+  () => props.labelPlacement ?? (props.direction === 'horizontal' ? 'vertical' : 'horizontal'),
+);
 
 provide(STEPS_KEY, {
   active: computed(() => props.active),
   direction: computed(() => props.direction),
   status: computed(() => props.status),
   clickable: computed(() => props.clickable),
-  labelPlacement: computed(() => props.labelPlacement),
+  labelPlacement,
   select: (index) => {
     if (!props.clickable) return;
     emit('select', index);
@@ -41,6 +44,7 @@ provide(STEPS_KEY, {
 <style scoped>
 .u-steps {
   display: flex;
+  width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -59,9 +63,5 @@ provide(STEPS_KEY, {
 .u-steps--horizontal > :deep(.u-step) {
   flex: 1 1 0;
   min-width: 0;
-}
-
-.u-steps--horizontal > :deep(.u-step:last-child) {
-  flex: 0 0 auto;
 }
 </style>
