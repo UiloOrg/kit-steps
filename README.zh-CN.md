@@ -73,33 +73,7 @@ import { UStep, USteps } from '@uilo/kit-steps';
 
 ## API
 
-### UStep
-
-#### 属性
-
-| 属性           | 类型         | 默认值  | 说明                 |
-| -------------- | ------------ | ------- | -------------------- |
-| `title?`       | `string`     | `—`     | 标题。               |
-| `description?` | `string`     | `—`     | 描述。               |
-| `status?`      | `StepStatus` | `—`     | 覆盖自动计算的状态。 |
-| `disabled?`    | `boolean`    | `false` | 是否禁用点击。       |
-
-#### 事件
-
-| 事件     | 参数 | 说明         |
-| -------- | ---- | ------------ |
-| `select` | `[]` | 步骤被点击。 |
-
-#### 插槽
-
-| 插槽      | 参数 | 说明               |
-| --------- | ---- | ------------------ |
-| `icon`    | —    | 自定义图标。       |
-| `default` | —    | 自定义标题与描述。 |
-
-### USteps
-
-#### 属性
+### 属性
 
 | 属性              | 类型                 | 默认值         | 说明                                                                   |
 | ----------------- | -------------------- | -------------- | ---------------------------------------------------------------------- |
@@ -109,13 +83,13 @@ import { UStep, USteps } from '@uilo/kit-steps';
 | `clickable?`      | `boolean`            | `false`        | 是否允许点击切换步骤（仅发出事件，不自行改值）。                       |
 | `labelPlacement?` | `StepLabelPlacement` | `—`            | 标题与描述的排布方式；横向步骤默认在图标下方，纵向步骤默认在图标右侧。 |
 
-#### 事件
+### 事件
 
 | 事件     | 参数              | 说明             |
 | -------- | ----------------- | ---------------- |
 | `select` | `[index: number]` | 点击可交互步骤。 |
 
-#### 插槽
+### 插槽
 
 | 插槽      | 参数 | 说明     |
 | --------- | ---- | -------- |
@@ -123,20 +97,20 @@ import { UStep, USteps } from '@uilo/kit-steps';
 
 ### 类型定义
 
-#### `StepStatus`
-
-步骤状态。
-
-```ts
-'wait' | 'process' | 'finish' | 'error';
-```
-
 #### `StepDirection`
 
 步骤排列方向。
 
 ```ts
 'horizontal' | 'vertical';
+```
+
+#### `StepStatus`
+
+步骤状态。
+
+```ts
+'wait' | 'process' | 'finish' | 'error';
 ```
 
 #### `StepLabelPlacement`

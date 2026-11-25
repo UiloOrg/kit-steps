@@ -1,9 +1,50 @@
+<script lang="ts">
+/** 单个步骤属性。 */
+export interface StepProps {
+  /**
+   * 标题。
+   * @en Step title.
+   */
+  title?: string;
+  /**
+   * 描述。
+   * @en Step description.
+   */
+  description?: string;
+  /**
+   * 覆盖自动计算的状态。
+   * @en Override the derived status.
+   */
+  status?: StepStatus;
+  /**
+   * 是否禁用点击。
+   * @default false
+   * @en Disable selection.
+   */
+  disabled?: boolean;
+}
+
+/** 单个步骤插槽。 */
+export interface StepSlots {
+  /** 自定义图标。 */
+  icon?: () => unknown;
+  /** 自定义标题与描述。 */
+  default?: () => unknown;
+}
+
+/** 单个步骤事件。 */
+export interface StepEmits {
+  /** 步骤被点击。 */
+  select: [];
+}
+</script>
+
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 
 import { useStepsContext } from './steps.context';
 
-import type { StepEmits, StepProps, StepSlots, StepStatus } from './USteps.vue';
+import type { StepStatus } from './USteps.vue';
 
 const props = withDefaults(defineProps<StepProps>(), {
   title: '',

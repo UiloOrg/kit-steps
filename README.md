@@ -73,33 +73,7 @@ import { UStep, USteps } from '@uilo/kit-steps';
 
 ## API
 
-### UStep
-
-#### Props
-
-| Prop           | Type         | Default | Description                |
-| -------------- | ------------ | ------- | -------------------------- |
-| `title?`       | `string`     | `—`     | Step title.                |
-| `description?` | `string`     | `—`     | Step description.          |
-| `status?`      | `StepStatus` | `—`     | Status of the active step. |
-| `disabled?`    | `boolean`    | `false` | Disable selection.         |
-
-#### Events
-
-| Event    | Payload | Description |
-| -------- | ------- | ----------- |
-| `select` | `[]`    | —           |
-
-#### Slots
-
-| Slot      | Payload | Description |
-| --------- | ------- | ----------- |
-| `icon`    | —       | —           |
-| `default` | —       | Step items. |
-
-### USteps
-
-#### Props
+### Props
 
 | Prop              | Type                 | Default        | Description                                |
 | ----------------- | -------------------- | -------------- | ------------------------------------------ |
@@ -109,13 +83,13 @@ import { UStep, USteps } from '@uilo/kit-steps';
 | `clickable?`      | `boolean`            | `false`        | Allow step selection; only emits an event. |
 | `labelPlacement?` | `StepLabelPlacement` | `—`            | Label placement around the icon.           |
 
-#### Events
+### Events
 
 | Event    | Payload           | Description |
 | -------- | ----------------- | ----------- |
 | `select` | `[index: number]` | —           |
 
-#### Slots
+### Slots
 
 | Slot      | Payload | Description |
 | --------- | ------- | ----------- |
@@ -123,20 +97,20 @@ import { UStep, USteps } from '@uilo/kit-steps';
 
 ### Type definitions
 
-#### `StepStatus`
-
-步骤状态。
-
-```ts
-'wait' | 'process' | 'finish' | 'error';
-```
-
 #### `StepDirection`
 
 步骤排列方向。
 
 ```ts
 'horizontal' | 'vertical';
+```
+
+#### `StepStatus`
+
+步骤状态。
+
+```ts
+'wait' | 'process' | 'finish' | 'error';
 ```
 
 #### `StepLabelPlacement`
