@@ -72,3 +72,77 @@ import { UStep, USteps } from '@uilo/kit-steps';
 - `StatesDemo.en-US.vue`: Status matrix and selection
 
 ## API
+
+### UStep
+
+#### Props
+
+| Prop           | Type         | Default | Description                |
+| -------------- | ------------ | ------- | -------------------------- |
+| `title?`       | `string`     | `—`     | Step title.                |
+| `description?` | `string`     | `—`     | Step description.          |
+| `status?`      | `StepStatus` | `—`     | Status of the active step. |
+| `disabled?`    | `boolean`    | `false` | Disable selection.         |
+
+#### Events
+
+| Event    | Payload | Description |
+| -------- | ------- | ----------- |
+| `select` | `[]`    | —           |
+
+#### Slots
+
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `icon`    | —       | —           |
+| `default` | —       | Step items. |
+
+### USteps
+
+#### Props
+
+| Prop              | Type                 | Default        | Description                                |
+| ----------------- | -------------------- | -------------- | ------------------------------------------ |
+| `active?`         | `number`             | `0`            | Active step index, starting at 0.          |
+| `direction?`      | `StepDirection`      | `'horizontal'` | Layout direction.                          |
+| `status?`         | `StepStatus`         | `'process'`    | Status of the active step.                 |
+| `clickable?`      | `boolean`            | `false`        | Allow step selection; only emits an event. |
+| `labelPlacement?` | `StepLabelPlacement` | `—`            | Label placement around the icon.           |
+
+#### Events
+
+| Event    | Payload           | Description |
+| -------- | ----------------- | ----------- |
+| `select` | `[index: number]` | —           |
+
+#### Slots
+
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `default` | —       | Step items. |
+
+### Type definitions
+
+#### `StepStatus`
+
+步骤状态。
+
+```ts
+'wait' | 'process' | 'finish' | 'error';
+```
+
+#### `StepDirection`
+
+步骤排列方向。
+
+```ts
+'horizontal' | 'vertical';
+```
+
+#### `StepLabelPlacement`
+
+标题与描述相对图标的排布。
+
+```ts
+'horizontal' | 'vertical';
+```
