@@ -1,0 +1,148 @@
+# USteps 步骤条
+
+[English](https://github.com/UiloOrg/kit-steps/blob/main/README.md) | 简体中文
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+
+展示多步骤流程的当前进度与状态。
+
+- 分类：导航
+- 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-steps](https://github.com/UiloOrg/kit-steps)
+
+## 安装
+
+```bash
+pnpm add @uilo/kit-steps
+```
+
+## 使用
+
+```vue
+<script setup lang="ts">
+import { UStep, USteps } from '@uilo/kit-steps';
+</script>
+
+<template>
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">横向步骤</h3>
+      <USteps :active="1">
+        <UStep title="填写信息" description="补充基础资料" />
+        <UStep title="确认内容" description="检查并提交" />
+        <UStep title="完成" description="等待审核" />
+      </USteps>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">纵向步骤</h3>
+      <USteps :active="1" direction="vertical" label-placement="horizontal">
+        <UStep title="创建应用" description="填写应用信息" />
+        <UStep title="配置能力" description="选择需要的模块" />
+        <UStep title="发布上线" description="提交审核" />
+      </USteps>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-6);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-2);
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+## 示例
+
+- `BasicDemo.vue`：基础用法
+- `StatesDemo.vue`：状态
+
+## API
+
+### UStep
+
+#### 属性
+
+| 属性           | 类型         | 默认值  | 说明                 |
+| -------------- | ------------ | ------- | -------------------- |
+| `title?`       | `string`     | `—`     | 标题。               |
+| `description?` | `string`     | `—`     | 描述。               |
+| `status?`      | `StepStatus` | `—`     | 覆盖自动计算的状态。 |
+| `disabled?`    | `boolean`    | `false` | 是否禁用点击。       |
+
+#### 事件
+
+| 事件     | 参数 | 说明         |
+| -------- | ---- | ------------ |
+| `select` | `[]` | 步骤被点击。 |
+
+#### 插槽
+
+| 插槽      | 参数 | 说明               |
+| --------- | ---- | ------------------ |
+| `icon`    | —    | 自定义图标。       |
+| `default` | —    | 自定义标题与描述。 |
+
+### USteps
+
+#### 属性
+
+| 属性              | 类型                 | 默认值         | 说明                                                                   |
+| ----------------- | -------------------- | -------------- | ---------------------------------------------------------------------- |
+| `active?`         | `number`             | `0`            | 当前步骤索引，从 0 开始。                                              |
+| `direction?`      | `StepDirection`      | `'horizontal'` | 排列方向。                                                             |
+| `status?`         | `StepStatus`         | `'process'`    | 当前项状态。                                                           |
+| `clickable?`      | `boolean`            | `false`        | 是否允许点击切换步骤（仅发出事件，不自行改值）。                       |
+| `labelPlacement?` | `StepLabelPlacement` | `—`            | 标题与描述的排布方式；横向步骤默认在图标下方，纵向步骤默认在图标右侧。 |
+
+#### 事件
+
+| 事件     | 参数              | 说明             |
+| -------- | ----------------- | ---------------- |
+| `select` | `[index: number]` | 点击可交互步骤。 |
+
+#### 插槽
+
+| 插槽      | 参数 | 说明     |
+| --------- | ---- | -------- |
+| `default` | —    | 步骤项。 |
+
+### 类型定义
+
+#### `StepStatus`
+
+步骤状态。
+
+```ts
+'wait' | 'process' | 'finish' | 'error';
+```
+
+#### `StepDirection`
+
+步骤排列方向。
+
+```ts
+'horizontal' | 'vertical';
+```
+
+#### `StepLabelPlacement`
+
+标题与描述相对图标的排布。
+
+```ts
+'horizontal' | 'vertical';
+```
