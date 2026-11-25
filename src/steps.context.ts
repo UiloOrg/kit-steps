@@ -1,6 +1,6 @@
 import { inject, type ComputedRef, type InjectionKey } from 'vue';
 
-import type { StepDirection, StepLabelPlacement, StepStatus } from './steps.types';
+import type { StepDirection, StepLabelPlacement, StepStatus } from './USteps.vue';
 
 /** 步骤条上下文。 */
 export interface StepsContext {

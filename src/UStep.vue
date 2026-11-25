@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from 'vue';
 
 import { useStepsContext } from './steps.context';
 
-import type { StepEmits, StepProps, StepSlots, StepStatus } from './steps.types';
+import type { StepEmits, StepProps, StepSlots, StepStatus } from './USteps.vue';
 
 const props = withDefaults(defineProps<StepProps>(), {
   title: '',

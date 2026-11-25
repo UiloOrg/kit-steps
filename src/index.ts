@@ -10,4 +10,4 @@ export type {
   StepsProps,
   StepsSlots,
   StepStatus,
-} from './steps.types';
+} from './USteps.vue';
