@@ -1,11 +1,20 @@
 <script lang="ts">
-/** 步骤状态。 */
+/**
+ * 步骤状态。
+ * @en Step status.
+ */
 export type StepStatus = 'wait' | 'process' | 'finish' | 'error';
 
-/** 步骤排列方向。 */
+/**
+ * 步骤排列方向。
+ * @en Step direction.
+ */
 export type StepDirection = 'horizontal' | 'vertical';
 
-/** 标题与描述相对图标的排布。 */
+/**
+ * 标题与描述相对图标的排布。
+ * @en Placement of title and description relative to the icon.
+ */
 export type StepLabelPlacement = 'horizontal' | 'vertical';
 
 /** 步骤条属性。 */

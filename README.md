@@ -9,6 +9,7 @@ Show progress and status across a multi-step flow.
 - Category：Navigation
 - Since：0.1.0
 - Repository：[UiloOrg/kit-steps](https://github.com/UiloOrg/kit-steps)
+- Documentation：[uilo.dev/components/steps](https://uilo.dev/components/steps)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-steps
 ```
 
 ## Usage
+
+```ts
+import { USteps } from '@uilo/kit-steps';
+```
+
+## Examples
+
+### Horizontal and vertical flows
 
 ```vue
 <script setup lang="ts">
@@ -66,14 +75,77 @@ import { UStep, USteps } from '@uilo/kit-steps';
 </style>
 ```
 
-## Examples
+### Status matrix and selection
 
-- `BasicDemo.en-US.vue`: Horizontal and vertical flows
-- `StatesDemo.en-US.vue`: Status matrix and selection
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UStep, USteps } from '@uilo/kit-steps';
+
+const active = ref(1);
+</script>
+
+<template>
+  <div class="example-stack">
+    <USteps :active="active" clickable @select="active = $event">
+      <UStep title="Step one" description="Click to switch" />
+      <UStep title="Step two" description="Current step" />
+      <UStep title="Step three" description="Not started" />
+    </USteps>
+    <USteps :active="1" status="error">
+      <UStep title="Submit" description="Validation failed" />
+      <UStep title="Processing" description="Fix and retry" />
+      <UStep title="Done" />
+    </USteps>
+    <USteps :active="2">
+      <UStep title="Disabled" disabled />
+      <UStep title="Custom icon">
+        <template #icon>★</template>
+      </UStep>
+      <UStep title="Done" />
+    </USteps>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-6);
+}
+</style>
+```
 
 ## API
 
-### Props
+### UStep
+
+#### Props
+
+| Prop           | Type         | Default | Description                |
+| -------------- | ------------ | ------- | -------------------------- |
+| `title?`       | `string`     | `—`     | Step title.                |
+| `description?` | `string`     | `—`     | Step description.          |
+| `status?`      | `StepStatus` | `—`     | Status of the active step. |
+| `disabled?`    | `boolean`    | `false` | Disable selection.         |
+
+#### Events
+
+| Event    | Payload | Description |
+| -------- | ------- | ----------- |
+| `select` | `[]`    | —           |
+
+#### Slots
+
+| Slot      | Payload | Description |
+| --------- | ------- | ----------- |
+| `icon`    | —       | —           |
+| `default` | —       | Step items. |
+
+### USteps
+
+#### Props
 
 | Prop              | Type                 | Default        | Description                                |
 | ----------------- | -------------------- | -------------- | ------------------------------------------ |
@@ -83,13 +155,13 @@ import { UStep, USteps } from '@uilo/kit-steps';
 | `clickable?`      | `boolean`            | `false`        | Allow step selection; only emits an event. |
 | `labelPlacement?` | `StepLabelPlacement` | `—`            | Label placement around the icon.           |
 
-### Events
+#### Events
 
 | Event    | Payload           | Description |
 | -------- | ----------------- | ----------- |
 | `select` | `[index: number]` | —           |
 
-### Slots
+#### Slots
 
 | Slot      | Payload | Description |
 | --------- | ------- | ----------- |
@@ -97,25 +169,25 @@ import { UStep, USteps } from '@uilo/kit-steps';
 
 ### Type definitions
 
-#### `StepDirection`
-
-步骤排列方向。
-
-```ts
-'horizontal' | 'vertical';
-```
-
 #### `StepStatus`
 
-步骤状态。
+Step status.
 
 ```ts
 'wait' | 'process' | 'finish' | 'error';
 ```
 
+#### `StepDirection`
+
+Step direction.
+
+```ts
+'horizontal' | 'vertical';
+```
+
 #### `StepLabelPlacement`
 
-标题与描述相对图标的排布。
+Placement of title and description relative to the icon.
 
 ```ts
 'horizontal' | 'vertical';
