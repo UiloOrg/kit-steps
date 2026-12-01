@@ -103,4 +103,11 @@ describe('USteps', () => {
     await nextTick();
     expect(wrapper.find('.custom-icon').exists()).toBe(true);
   });
+
+  it('支持小尺寸', async () => {
+    const wrapper = mount(USteps, { props: { size: 'sm' }, slots: { default: () => steps() } });
+    await nextTick();
+    expect(wrapper.classes()).toContain('u-steps--sm');
+    expect(wrapper.findAll('.u-step')[0]?.classes()).toContain('u-step--sm');
+  });
 });

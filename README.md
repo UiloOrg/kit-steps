@@ -25,7 +25,7 @@ import { USteps } from '@uilo/kit-steps';
 
 ## Examples
 
-### Horizontal and vertical flows
+### Horizontal, vertical and small
 
 ```vue
 <script setup lang="ts">
@@ -48,6 +48,14 @@ import { UStep, USteps } from '@uilo/kit-steps';
         <UStep title="Create app" description="Enter app info" />
         <UStep title="Configure" description="Choose modules" />
         <UStep title="Publish" description="Submit for review" />
+      </USteps>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Small steps</h3>
+      <USteps :active="1" size="sm">
+        <UStep title="Fill info" />
+        <UStep title="Confirm" />
+        <UStep title="Done" />
       </USteps>
     </section>
   </div>
@@ -132,9 +140,9 @@ const active = ref(1);
 
 #### Events
 
-| Event    | Payload | Description |
-| -------- | ------- | ----------- |
-| `select` | `[]`    | —           |
+| Event    | Payload | Description                                |
+| -------- | ------- | ------------------------------------------ |
+| `select` | `[]`    | Emitted when a clickable step is selected. |
 
 #### Slots
 
@@ -154,12 +162,13 @@ const active = ref(1);
 | `status?`         | `StepStatus`         | `'process'`    | Status of the active step.                 |
 | `clickable?`      | `boolean`            | `false`        | Allow step selection; only emits an event. |
 | `labelPlacement?` | `StepLabelPlacement` | `—`            | Label placement around the icon.           |
+| `size?`           | `'sm' \| 'md'`       | `'md'`         | Step size.                                 |
 
 #### Events
 
-| Event    | Payload           | Description |
-| -------- | ----------------- | ----------- |
-| `select` | `[index: number]` | —           |
+| Event    | Payload           | Description                                |
+| -------- | ----------------- | ------------------------------------------ |
+| `select` | `[index: number]` | Emitted when a clickable step is selected. |
 
 #### Slots
 

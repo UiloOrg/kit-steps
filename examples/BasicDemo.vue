@@ -20,6 +20,14 @@ import { UStep, USteps } from '@uilo/kit-steps';
         <UStep title="发布上线" description="提交审核" />
       </USteps>
     </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">小尺寸步骤</h3>
+      <USteps :active="1" size="sm">
+        <UStep title="填写信息" />
+        <UStep title="确认内容" />
+        <UStep title="完成" />
+      </USteps>
+    </section>
   </div>
 </template>
 

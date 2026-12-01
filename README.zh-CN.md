@@ -25,7 +25,7 @@ import { USteps } from '@uilo/kit-steps';
 
 ## 示例
 
-### 基础用法
+### 横向、纵向与小尺寸
 
 ```vue
 <script setup lang="ts">
@@ -48,6 +48,14 @@ import { UStep, USteps } from '@uilo/kit-steps';
         <UStep title="创建应用" description="填写应用信息" />
         <UStep title="配置能力" description="选择需要的模块" />
         <UStep title="发布上线" description="提交审核" />
+      </USteps>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">小尺寸步骤</h3>
+      <USteps :active="1" size="sm">
+        <UStep title="填写信息" />
+        <UStep title="确认内容" />
+        <UStep title="完成" />
       </USteps>
     </section>
   </div>
@@ -75,7 +83,7 @@ import { UStep, USteps } from '@uilo/kit-steps';
 </style>
 ```
 
-### 状态
+### 状态矩阵与选择
 
 ```vue
 <script setup lang="ts">
@@ -154,6 +162,7 @@ const active = ref(1);
 | `status?`         | `StepStatus`         | `'process'`    | 当前项状态。                                                           |
 | `clickable?`      | `boolean`            | `false`        | 是否允许点击切换步骤（仅发出事件，不自行改值）。                       |
 | `labelPlacement?` | `StepLabelPlacement` | `—`            | 标题与描述的排布方式；横向步骤默认在图标下方，纵向步骤默认在图标右侧。 |
+| `size?`           | `'sm' \| 'md'`       | `'md'`         | 尺寸。                                                                 |
 
 #### 事件
 

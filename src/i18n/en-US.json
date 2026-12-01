@@ -6,7 +6,9 @@
   "props.status": "Status of the active step.",
   "props.clickable": "Allow step selection; only emits an event.",
   "props.labelPlacement": "Label placement around the icon.",
+  "props.size": "Step size.",
+  "events.select": "Emitted when a clickable step is selected.",
   "slots.default": "Step items.",
-  "examples.BasicDemo": "Horizontal and vertical flows",
+  "examples.BasicDemo": "Horizontal, vertical and small",
   "examples.StatesDemo": "Status matrix and selection"
 }

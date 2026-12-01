@@ -48,6 +48,12 @@ export interface StepsProps {
    * @en Label placement around the icon; horizontal steps default below the icon, vertical steps default to the right.
    */
   labelPlacement?: StepLabelPlacement;
+  /**
+   * 尺寸。
+   * @default 'md'
+   * @en Step size.
+   */
+  size?: 'sm' | 'md';
 }
 
 /** 步骤条插槽。 */
@@ -73,6 +79,7 @@ const props = withDefaults(defineProps<StepsProps>(), {
   direction: 'horizontal',
   status: 'process',
   clickable: false,
+  size: 'md',
 });
 const emit = defineEmits<StepsEmits>();
 defineSlots<StepsSlots>();
@@ -87,6 +94,7 @@ provide(STEPS_KEY, {
   status: computed(() => props.status),
   clickable: computed(() => props.clickable),
   labelPlacement,
+  size: computed(() => props.size),
   select: (index) => {
     if (!props.clickable) return;
     emit('select', index);
@@ -97,7 +105,7 @@ provide(STEPS_KEY, {
 <template>
   <ol
     class="u-steps"
-    :class="[`u-steps--${direction}`, `u-steps--label-${labelPlacement}`]"
+    :class="[`u-steps--${direction}`, `u-steps--label-${labelPlacement}`, `u-steps--${size}`]"
     role="list"
   >
     <slot />

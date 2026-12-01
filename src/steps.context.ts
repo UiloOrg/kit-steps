@@ -9,6 +9,7 @@ export interface StepsContext {
   status: ComputedRef<StepStatus>;
   clickable: ComputedRef<boolean>;
   labelPlacement: ComputedRef<StepLabelPlacement>;
+  size: ComputedRef<'sm' | 'md'>;
   select: (index: number) => void;
 }
 

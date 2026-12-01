@@ -1,4 +1,14 @@
 {
   "meta.title": "步骤条",
-  "meta.description": "展示多步骤流程的当前进度与状态。"
+  "meta.description": "展示多步骤流程的当前进度与状态。",
+  "props.active": "当前步骤索引，从 0 开始。",
+  "props.direction": "排列方向。",
+  "props.status": "当前项状态。",
+  "props.clickable": "是否允许点击切换步骤（仅发出事件，不自行改值）。",
+  "props.labelPlacement": "标题与描述的排布方式。",
+  "props.size": "尺寸。",
+  "events.select": "点击可交互步骤。",
+  "slots.default": "步骤项。",
+  "examples.BasicDemo": "横向、纵向与小尺寸",
+  "examples.StatesDemo": "状态矩阵与选择"
 }

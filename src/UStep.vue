@@ -76,6 +76,7 @@ const current = computed(() => index.value === (ctx?.active.value ?? 0));
 const clickable = computed(() => Boolean(ctx?.clickable.value) && !props.disabled);
 const direction = computed(() => ctx?.direction.value ?? 'horizontal');
 const labelPlacement = computed(() => ctx?.labelPlacement.value ?? 'horizontal');
+const size = computed(() => ctx?.size.value ?? 'md');
 
 const onClick = (): void => {
   if (!clickable.value) return;
@@ -92,6 +93,7 @@ const onClick = (): void => {
       `is-${state}`,
       `u-step--${direction}`,
       `u-step--label-${labelPlacement}`,
+      `u-step--${size}`,
       { 'is-current': current, 'is-clickable': clickable, 'is-disabled': disabled },
     ]"
     v-bind="current ? { 'aria-current': 'step' } : {}"
@@ -224,6 +226,30 @@ const onClick = (): void => {
 
 .u-step--label-vertical .u-step__body {
   align-items: center;
+}
+
+.u-step--sm .u-step__icon {
+  width: var(--uilo-space-5);
+  height: var(--uilo-space-5);
+  font-size: var(--uilo-font-size-12);
+}
+
+.u-step--sm .u-step__title {
+  font-size: var(--uilo-font-size-13);
+}
+
+.u-step--sm .u-step__description {
+  font-size: var(--uilo-font-size-11);
+}
+
+.u-step--sm.u-step--horizontal::after {
+  top: calc(var(--uilo-space-2) + var(--uilo-space-1) / 2);
+  left: calc(var(--uilo-space-5) + var(--uilo-space-2));
+}
+
+.u-step--sm.u-step--vertical::after {
+  top: calc(var(--uilo-space-5) + var(--uilo-space-1));
+  left: calc(var(--uilo-space-2) + var(--uilo-space-1) / 2);
 }
 
 .u-step--horizontal::after {
