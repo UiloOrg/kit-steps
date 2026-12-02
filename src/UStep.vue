@@ -40,19 +40,21 @@ export interface StepEmits {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { computed, onMounted, ref } from 'vue';
 
 import { useStepsContext } from './steps.context';
 
 import type { StepStatus } from './USteps.vue';
 
-const props = withDefaults(defineProps<StepProps>(), {
+const rawProps = withDefaults(defineProps<StepProps>(), {
   title: '',
   description: '',
   status: undefined,
   disabled: false,
 });
 const emit = defineEmits<StepEmits>();
+const props = useComponentProps('UStep', rawProps);
 defineSlots<StepSlots>();
 
 const ctx = useStepsContext();

@@ -133,8 +133,8 @@ const active = ref(1);
 
 | 属性           | 类型         | 默认值  | 说明                 |
 | -------------- | ------------ | ------- | -------------------- |
-| `title?`       | `string`     | `—`     | 标题。               |
-| `description?` | `string`     | `—`     | 描述。               |
+| `title?`       | `string`     | `''`    | 标题。               |
+| `description?` | `string`     | `''`    | 描述。               |
 | `status?`      | `StepStatus` | `—`     | 覆盖自动计算的状态。 |
 | `disabled?`    | `boolean`    | `false` | 是否禁用点击。       |
 

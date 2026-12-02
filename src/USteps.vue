@@ -70,11 +70,12 @@ export interface StepsEmits {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps, useComponentSize } from '@uilo/kit-config';
 import { computed, provide } from 'vue';
 
 import { STEPS_KEY } from './steps.context';
 
-const props = withDefaults(defineProps<StepsProps>(), {
+const rawProps = withDefaults(defineProps<StepsProps>(), {
   active: 0,
   direction: 'horizontal',
   status: 'process',
@@ -82,9 +83,11 @@ const props = withDefaults(defineProps<StepsProps>(), {
   size: 'md',
 });
 const emit = defineEmits<StepsEmits>();
+const props = useComponentProps('USteps', rawProps);
+const resolvedSize = useComponentSize(props, ['sm', 'md'], 'USteps');
 defineSlots<StepsSlots>();
 
-const labelPlacement = computed(
+const resolvedLabelPlacement = computed(
   () => props.labelPlacement ?? (props.direction === 'horizontal' ? 'vertical' : 'horizontal'),
 );
 
@@ -93,8 +96,8 @@ provide(STEPS_KEY, {
   direction: computed(() => props.direction),
   status: computed(() => props.status),
   clickable: computed(() => props.clickable),
-  labelPlacement,
-  size: computed(() => props.size),
+  labelPlacement: resolvedLabelPlacement,
+  size: resolvedSize,
   select: (index) => {
     if (!props.clickable) return;
     emit('select', index);
@@ -105,7 +108,11 @@ provide(STEPS_KEY, {
 <template>
   <ol
     class="u-steps"
-    :class="[`u-steps--${direction}`, `u-steps--label-${labelPlacement}`, `u-steps--${size}`]"
+    :class="[
+      `u-steps--${direction}`,
+      `u-steps--label-${resolvedLabelPlacement}`,
+      `u-steps--${resolvedSize}`,
+    ]"
     role="list"
   >
     <slot />

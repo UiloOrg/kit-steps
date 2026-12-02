@@ -133,8 +133,8 @@ const active = ref(1);
 
 | Prop           | Type         | Default | Description                |
 | -------------- | ------------ | ------- | -------------------------- |
-| `title?`       | `string`     | `—`     | Step title.                |
-| `description?` | `string`     | `—`     | Step description.          |
+| `title?`       | `string`     | `''`    | Step title.                |
+| `description?` | `string`     | `''`    | Step description.          |
 | `status?`      | `StepStatus` | `—`     | Status of the active step. |
 | `disabled?`    | `boolean`    | `false` | Disable selection.         |
 
