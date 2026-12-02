@@ -229,8 +229,8 @@ const onClick = (): void => {
 }
 
 .u-step--sm .u-step__icon {
-  width: var(--uilo-space-5);
-  height: var(--uilo-space-5);
+  width: calc(var(--uilo-space-4) + var(--uilo-space-1));
+  height: calc(var(--uilo-space-4) + var(--uilo-space-1));
   font-size: var(--uilo-font-size-12);
 }
 
@@ -239,16 +239,16 @@ const onClick = (): void => {
 }
 
 .u-step--sm .u-step__description {
-  font-size: var(--uilo-font-size-11);
+  font-size: calc(var(--uilo-font-size-12) - 1px);
 }
 
 .u-step--sm.u-step--horizontal::after {
   top: calc(var(--uilo-space-2) + var(--uilo-space-1) / 2);
-  left: calc(var(--uilo-space-5) + var(--uilo-space-2));
+  left: calc(var(--uilo-space-4) + var(--uilo-space-1) + var(--uilo-space-2));
 }
 
 .u-step--sm.u-step--vertical::after {
-  top: calc(var(--uilo-space-5) + var(--uilo-space-1));
+  top: calc(var(--uilo-space-4) + var(--uilo-space-2));
   left: calc(var(--uilo-space-2) + var(--uilo-space-1) / 2);
 }
 
