@@ -123,6 +123,7 @@ provide(STEPS_KEY, {
 .u-steps {
   display: flex;
   width: 100%;
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -141,5 +142,18 @@ provide(STEPS_KEY, {
 .u-steps--horizontal > :deep(.u-step) {
   flex: 1 1 0;
   min-width: 0;
+}
+
+/* 手机触屏：横向步骤自动转纵向，避免标题被压缩 */
+@media (pointer: coarse) and (width < 640px) {
+  .u-steps--horizontal {
+    flex-direction: column;
+    gap: var(--uilo-space-4);
+  }
+
+  .u-steps--horizontal > :deep(.u-step) {
+    flex: none;
+    width: 100%;
+  }
 }
 </style>

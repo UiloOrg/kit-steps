@@ -142,6 +142,7 @@ const onClick = (): void => {
 .u-step {
   position: relative;
   display: flex;
+  min-width: 0;
 }
 
 .u-step__trigger {
@@ -203,6 +204,7 @@ const onClick = (): void => {
 
 .u-step__body {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: var(--uilo-space-1);
   padding-top: var(--uilo-space-1);
@@ -293,5 +295,12 @@ const onClick = (): void => {
 
 .u-step--vertical:last-child::after {
   display: none;
+}
+
+/* 手机触屏：横向步骤已转纵向，隐藏横向连接线避免负向溢出 */
+@media (pointer: coarse) and (width < 640px) {
+  .u-step--horizontal::after {
+    display: none;
+  }
 }
 </style>
