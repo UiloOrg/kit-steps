@@ -161,6 +161,11 @@ const onClick = (): void => {
   cursor: pointer;
 }
 
+.u-step__trigger:focus-visible {
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
+  outline-offset: var(--uilo-focus-ring-offset);
+}
+
 .u-step.is-disabled {
   cursor: not-allowed;
   opacity: 0.6;
