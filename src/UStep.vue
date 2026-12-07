@@ -243,7 +243,7 @@ const onClick = (): void => {
 }
 
 .u-step--sm .u-step__description {
-  font-size: calc(var(--uilo-font-size-12) - 1px);
+  font-size: calc(var(--uilo-font-size-12) - var(--uilo-pixel-offset));
 }
 
 .u-step--sm.u-step--horizontal::after {
@@ -258,7 +258,7 @@ const onClick = (): void => {
 
 .u-step--horizontal::after {
   position: absolute;
-  top: calc(var(--uilo-space-3) - 1px);
+  top: calc(var(--uilo-space-3) - var(--uilo-pixel-offset));
   right: var(--uilo-space-2);
   left: calc(var(--uilo-space-6) + var(--uilo-space-2));
   height: calc(var(--uilo-space-1) / 2);
@@ -283,7 +283,7 @@ const onClick = (): void => {
   position: absolute;
   top: calc(var(--uilo-space-6) + var(--uilo-space-1));
   bottom: calc(-1 * var(--uilo-space-4));
-  left: calc(var(--uilo-space-3) - 1px);
+  left: calc(var(--uilo-space-3) - var(--uilo-pixel-offset));
   width: calc(var(--uilo-space-1) / 2);
   background: var(--uilo-color-border-default);
   content: '';
