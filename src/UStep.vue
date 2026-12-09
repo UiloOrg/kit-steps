@@ -146,6 +146,7 @@ const onClick = (): void => {
 }
 
 .u-step__trigger {
+  min-height: var(--uilo-control-height-touch-min);
   display: flex;
   align-items: flex-start;
   gap: var(--uilo-space-2);
@@ -159,11 +160,6 @@ const onClick = (): void => {
 
 .u-step.is-clickable .u-step__trigger {
   cursor: pointer;
-}
-
-.u-step__trigger:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 .u-step.is-disabled {
