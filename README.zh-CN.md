@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-steps/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 展示多步骤流程的当前进度与状态。
 
 - 分类：导航
