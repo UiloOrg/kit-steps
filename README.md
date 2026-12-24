@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-steps/blob/main/README.z
 Show progress and status across a multi-step flow.
 
 - Category: Navigation
-- Since: 0.1.0
 - Repository: [UiloOrg/kit-steps](https://github.com/UiloOrg/kit-steps)
 - Documentation: [uiloorg.github.io/kit/components/steps](https://uiloorg.github.io/kit/components/steps)
 

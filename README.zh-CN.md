@@ -12,7 +12,6 @@
 展示多步骤流程的当前进度与状态。
 
 - 分类：导航
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-steps](https://github.com/UiloOrg/kit-steps)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/steps](https://uiloorg.github.io/kit/zh-CN/components/steps)
 
