@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-steps",
   "version": "1.0.0",
-  "description": "Uilo 前端基础库 USteps 步骤条",
+  "description": "USteps steps component for the Uilo frontend base library",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
