@@ -11,6 +11,7 @@ export default defineUiloConfig({
       siteId: 'kit',
       sitePath: 'components/steps',
       category: { 'zh-CN': '导航', 'en-US': 'Navigation' },
+      since: '1.0.1',
       readmeBanner: {
         light: '/brand/uilo-kit-lockup.svg',
         dark: '/brand/uilo-kit-lockup-dark.svg',
